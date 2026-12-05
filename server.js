@@ -7,6 +7,9 @@ const MongoStore = require("connect-mongo");
 const bcrypt = require("bcryptjs");
 
 const app = express();
+if (!process.env.SESSION_SECRET || process.env.SESSION_SECRET.length < 32) {
+  throw new Error("SESSION_SECRET must contain at least 32 characters.");
+}
 
 app.use(express.json());
 app.use(express.static(__dirname + "/public"));
