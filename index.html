@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Event Registration System</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="script.js" defer></script>
+  </head>
+  <body>
+    <header>
+      <div class="header-content">
+        <h1>Event Registration System</h1>
+        <nav>
+          <button id="eventsButton" class="nav-button">Events</button>
+          <button id="myButton" class="nav-button hidden">
+            My Registrations
+          </button>
+          <button id="adminButton" class="nav-button hidden">
+            Manage Events
+          </button>
+          <button id="loginButton" class="nav-button">Login</button>
+          <button id="signupButton" class="nav-button">Sign Up</button>
+          <button id="logoutButton" class="nav-button hidden">Logout</button>
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <p id="message"></p>
+
+      <section id="eventsPage" class="page">
+        <h2>Upcoming Events</h2>
+        <div id="eventsList" class="event-list"></div>
+      </section>
+
+      <section id="loginPage" class="page form-section hidden">
+        <h2>Login</h2>
+        <form id="loginForm">
+          <label>Email</label>
+          <input type="email" id="loginEmail" required />
+          <label>Password</label>
+          <input type="password" id="loginPassword" required />
+          <button type="submit">Login</button>
+        </form>
+      </section>
+
+      <section id="signupPage" class="page form-section hidden">
+        <h2>Create an Account</h2>
+        <form id="signupForm">
+          <label>Name</label>
+          <input type="text" id="signupName" maxlength="60" required />
+          <label>Email</label>
+          <input type="email" id="signupEmail" required />
+          <label>Password (at least 6 characters)</label>
+          <input type="password" id="signupPassword" minlength="6" required />
+          <button type="submit">Create Account</button>
+        </form>
+      </section>
+
+      <section id="myPage" class="page hidden">
+        <h2>My Registrations</h2>
+        <div id="myList" class="event-list"></div>
+      </section>
+
+      <section id="adminPage" class="page hidden">
+        <h2>Manage Events</h2>
+        <form id="eventForm" class="form-section">
+          <h3 id="eventFormTitle">Add New Event</h3>
+          <input type="hidden" id="eventId" />
+          <label>Title</label>
+          <input type="text" id="eventTitle" maxlength="100" required />
+          <label>Date and Time</label>
+          <input type="datetime-local" id="eventDate" required />
+          <label>Venue</label>
+          <input type="text" id="eventVenue" maxlength="100" required />
+          <label>Seat Limit</label>
+          <input type="number" id="eventSeats" min="1" max="10000" required />
+          <label>Description</label>
+          <textarea id="eventDescription" maxlength="500"></textarea>
+          <button type="submit" id="saveButton">Add Event</button>
+          <button type="button" id="clearButton" class="secondary-button">
+            Clear
+          </button>
+        </form>
+        <h3>All Events</h3>
+        <div id="adminList" class="event-list"></div>
+      </section>
+    </main>
+
+    <footer>
+      <p>@mif</p>
+    </footer>
+  </body>
+</html>
