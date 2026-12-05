@@ -1,0 +1,17 @@
+{
+  "name": "event-registration-system",
+  "version": "1.0.0",
+  "description": "A simple event registration system for Web Programming",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "dotenv": "^16.4.5",
+    "express": "^5.1.0",
+    "express-session": "^1.18.1",
+    "mongoose": "^8.9.5",
+    "connect-mongo": "^5.1.0"
+  }
+}
